@@ -10,7 +10,7 @@ And when you push a window past the edge, it opens on the other side.</b></p>
 
 <p align="center">Free · Open source · No account · No cloud · No cables</p>
 
-<!-- demo -->
+<p align="center"><img src="docs/demo.gif" alt="A browser window is pushed past the edge of a Mac screen and lands on the PC; then typing, copying, dragging a file and sound move between the two" width="840"></p>
 
 ## What it does
 
