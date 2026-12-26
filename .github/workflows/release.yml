@@ -1,0 +1,20 @@
+# Pushing a tag such as v0.1.0 builds both programs and prepares a draft release to check and publish by hand.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install mingw-w64
+      - run: rustup toolchain install stable && rustup default stable && rustup target add x86_64-pc-windows-gnu x86_64-apple-darwin aarch64-apple-darwin
+      - run: test "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" = "$GITHUB_REF_NAME"
+      - run: cargo test
+      - run: ./package.sh
+      - run: gh release create "$GITHUB_REF_NAME" --draft --prerelease --title "Flingdesk ${GITHUB_REF_NAME#v}" --notes-file docs/release-notes.md dist/Flingdesk.dmg dist/Flingdesk.exe dist/SHA256SUMS THIRD-PARTY.txt
+        env:
+          GH_TOKEN: ${{ github.token }}

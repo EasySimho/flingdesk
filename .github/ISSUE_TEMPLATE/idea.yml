@@ -1,0 +1,7 @@
+name: Idea
+description: Something Flingdesk should do
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: What would you like to do? }
+    validations: { required: true }
